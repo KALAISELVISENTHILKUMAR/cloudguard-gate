@@ -1,0 +1,17 @@
+{
+  "buckets": [
+    {
+      "name": "example-evidence-retention",
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": true,
+        "block_public_policy": true,
+        "restrict_public_buckets": true
+      },
+      "tls_only": true,
+      "default_encryption": "SSE-KMS",
+      "versioning": true,
+      "access_logging": true
+    }
+  ]
+}
