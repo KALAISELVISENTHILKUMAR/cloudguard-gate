@@ -38,3 +38,14 @@ Reference: [AWS S3 access management](https://docs.aws.amazon.com/AmazonS3/lates
 Change one guardrail in a fixture, predict the CLI output, run it, and explain why an incomplete snapshot must not pass. A useful next feature is a read-only importer for authorized infrastructure plans, with fixtures proving how the importer represents unknown values. Build and verify that feature before listing this lab as your own project.
 
 Status: AI-assisted starter. No cloud deployment or hosted CI result is claimed.
+
+## Gate a snapshot from a running CI job
+
+The original evaluator and CLI are unchanged. Import the existing normalized JSON from your own infrastructure exporter; piping bytes over stdin works without a temporary file or network access:
+
+```sh
+python3 ci_gate.py - --baseline pass.json --gate new < review.json
+python3 -m unittest discover -v
+```
+
+This intentionally exits 1 because the candidate introduces findings. Default `--gate any` blocks any finding. With a trusted `--baseline`, `--gate new` reports added, resolved, changed and unchanged rules; it blocks both added rules and rule detail changes (conservative even when a change makes a rule less severe). Baselines need independent review; otherwise replacing a baseline could hide a regression. Invalid or oversized inputs exit 2 without a report. SHA-256 fields identify exactly which input bytes were audited, not the provenance of those bytes. The command neither deploys nor fetches cloud state; choose a snapshot produced by a trusted authorized exporter.
