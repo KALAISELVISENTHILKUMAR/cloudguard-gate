@@ -10,6 +10,18 @@ This is event-driven CI, not an always-on service.
 
 A DevSecOps policy gate that checks proposed S3 bucket settings before merging a cloud configuration change. It takes a normalized JSON snapshot, reports which guardrails are missing, and returns an exit code a CI job can enforce. It does not connect to AWS, deploy changes, or test live targets.
 
+## Browser workbench
+
+The responsive workbench in `docs/` checks the same normalized input and five policy rules. It accepts UTF-8 JSON by local file or paste, refreshes when the text changes, and exports the decision as JSON. Files are not uploaded or stored. It does not connect to AWS, import raw AWS exports, or run with the tab closed. The browser enforces a 4 MiB limit and rejects duplicates and excessive nesting.
+
+To try the workbench from a checkout, run:
+
+```bash
+python3 -m http.server --bind 127.0.0.1 --directory docs 8000
+```
+
+Open `http://127.0.0.1:8000`. Use **Passing example** for zero findings or **Review example** for CG-001, CG-003, and CG-005. With Node.js 20+ and Python 3 available, run `node test_browser.mjs` to compare reports with the Python evaluator and exercise browser control logic.
+
 ## Run it
 
 Requires Python 3.10+ and no third-party packages. Use `py -3` in place of `python3` on Windows if needed.

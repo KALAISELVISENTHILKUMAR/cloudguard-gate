@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>CloudGuard Gate | S3 snapshot review</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
+<body><header><div class="wrap top"><strong>CloudGuard Gate</strong><span>DevSecOps · S3 configuration</span></div></header>
+<main class="wrap"><p class="eyebrow">POLICY WORKBENCH</p><h1>Review an S3 snapshot</h1><p class="lead">Check bucket guardrails before merging a configuration change. Input stays in this tab; this tool never connects to AWS or changes settings.</p>
+<noscript><p>Enable JavaScript to evaluate snapshots in this tab.</p></noscript>
+<div class="layout"><section aria-labelledby="input-title"><div class="step">01 · INPUT</div><h2 id="input-title">Normalized JSON</h2>
+<p class="help">Choose a UTF-8 JSON file (up to 4 MiB), paste your snapshot, or load an example to get started. Raw AWS exports are not supported.</p>
+<label for="file">Choose snapshot file</label><input id="file" type="file" accept=".json,application/json">
+<div class="actions"><button id="example-pass" type="button">Passing example</button><button id="example-review" type="button">Review example</button><button id="clear" type="button">Clear</button></div>
+<label for="snapshot">Snapshot contents</label><textarea id="snapshot" rows="12" spellcheck="false" autocomplete="off" placeholder='{"buckets": [...]}'></textarea>
+<div class="actions"><button class="primary" id="evaluate" type="button">Evaluate snapshot</button></div>
+</section><section aria-labelledby="result-title"><div class="step">02 · RESULTS</div><h2 id="result-title">Policy decision</h2>
+<p id="status" role="status" aria-live="polite" data-tone="neutral">No snapshot loaded</p>
+<div id="metrics" hidden><dl><div><dt>Buckets</dt><dd id="buckets"></dd></div><div><dt>Findings</dt><dd id="findings"></dd></div><div><dt>High severity</dt><dd id="high"></dd></div></dl></div>
+<div id="details"></div><button type="button" id="download" disabled>Download JSON report</button>
+</section></div>
+<aside><h2>What this checks</h2><p>Bucket-level public access blocks, HTTPS-only access, KMS default encryption, versioning, and server access logging. The result reflects only this lab’s baseline and the values in your snapshot. It does not prove live exposure, compliance, log delivery, or actual account permissions.</p></aside>
+</main></body></html>
