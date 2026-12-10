@@ -1,6 +1,14 @@
 # CloudGuard Gate
 
-An offline DevSecOps lab that checks proposed S3 bucket settings before merging a cloud configuration change. It takes a normalized JSON snapshot, reports which guardrails are missing, and returns an exit code a CI job can enforce. It does not connect to AWS, deploy changes, or test live targets.
+Checks proposed S3 settings on GitHub Actions without connecting to AWS.
+
+## Run online
+
+Open the [verified GitHub Actions run](https://github.com/KALAISELVISENTHILKUMAR/cloudguard-gate/actions/runs/48583290371) for the decision summary and 13 passing tests. This workflow runs on pushes to `main` or when started manually. It evaluates `ci-input/candidate.json`. Use the normalized schema in `pass.json`; compare changes against the reviewed baseline. Commit only a sanitized or fictional snapshot, not private account data.
+
+This is event-driven CI, not an always-on service.
+
+A DevSecOps policy gate that checks proposed S3 bucket settings before merging a cloud configuration change. It takes a normalized JSON snapshot, reports which guardrails are missing, and returns an exit code a CI job can enforce. It does not connect to AWS, deploy changes, or test live targets.
 
 ## Run it
 
@@ -29,7 +37,7 @@ The review fixture reports three findings: one missing bucket-level public-acces
 - `CG-003` checks the lab's KMS default-encryption requirement. SSE-S3 is encryption; it simply does not meet this particular baseline.
 - `CG-004` checks object versioning and `CG-005` checks server access logging.
 
-Use the complete keys in [the pass fixture](pass.json) when preparing a snapshot. This purposely does **not** infer TLS enforcement from actual policy JSON, validate KMS key policies or log delivery, or calculate effective account-wide access. The findings are not evidence of compliance or live exposure. Both fixtures are synthetic. The checks can run in CI without AWS credentials; this upload has no hosted workflow configured.
+Use the complete keys in [the pass fixture](pass.json) when preparing a snapshot. This purposely does **not** infer TLS enforcement from actual policy JSON, validate KMS key policies or log delivery, or calculate effective account-wide access. The findings are not evidence of compliance or live exposure. Both fixtures are synthetic. The checks run in CI without AWS credentials.
 
 Reference: [AWS S3 access management](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html) · [AWS Security Hub S3 controls](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html)
 
@@ -37,7 +45,7 @@ Reference: [AWS S3 access management](https://docs.aws.amazon.com/AmazonS3/lates
 
 Change one guardrail in a fixture, predict the CLI output, run it, and explain why an incomplete snapshot must not pass. A useful next feature is a read-only importer for authorized infrastructure plans, with fixtures proving how the importer represents unknown values. Build and verify that feature before listing this lab as your own project.
 
-Status: AI-assisted starter. No cloud deployment or hosted CI result is claimed.
+Status: AI-assisted starter. No cloud deployment is claimed.
 
 ## Gate a snapshot from a running CI job
 
