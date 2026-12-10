@@ -1,5 +1,7 @@
 # CloudGuard Gate
 
+[Open the browser tool](https://kalaiselvisenthilkumar.github.io/cloudguard-gate/). Choose or paste a normalized S3 bucket snapshot and evaluate five guardrails. This does not connect to AWS; data stays in the tab.
+
 Checks proposed S3 settings on GitHub Actions without connecting to AWS.
 
 ## Run online
