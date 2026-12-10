@@ -1,0 +1,30 @@
+name: Cloud policy gate
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out exact source revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Run regression tests
+        run: python3 -B -m unittest discover -v
+      - name: Check decisions and show readable results
+        shell: bash
+        run: |
+          expect() { want="$1"; shift; actual=0; "$@" || actual=$?; if [ "$actual" -ne "$want" ]; then printf 'Expected exit %s, got %s\n' "$want" "$actual" >&2; return 1; fi; }
+          python3 -B ci_gate.py - --baseline pass.json --gate new < pass.json > "$RUNNER_TEMP/approved.json"
+          expect 1 python3 -B ci_gate.py - --baseline pass.json --gate new < review.json > "$RUNNER_TEMP/review.json"
+          printf '# CloudGuard policy gate\n\n| Input | Decision |\n|---|---|\n| Baseline snapshot | Pass |\n| Snapshot with guardrail regressions | Blocked as expected |\n' >> "$GITHUB_STEP_SUMMARY"
+          if test -f ci-input/candidate.json; then
+            printf '\nEvaluating the committed candidate snapshot.\n' >> "$GITHUB_STEP_SUMMARY"
+            python3 -B ci_gate.py ci-input/candidate.json --baseline pass.json --gate new >/dev/null
+          fi
